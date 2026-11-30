@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Север — магазин для дома</title>
+  <style>
+    :root { color-scheme:light; --ink:#1f2925; --muted:#65716a; --paper:#f7f7f2; --white:#fff; --green:#275b45; --mint:#e0eee5; --line:#e2e6df; --orange:#e5a65b; --red:#a13e32; --shadow:0 12px 30px rgba(30,50,40,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .topline { background:#1f332a; color:#e8f0e9; text-align:center; padding:8px 16px; font-size:13px; letter-spacing:.02em; }
+    .site-header { background:var(--white); border-bottom:1px solid var(--line); }
+    .header-inner { max-width:1240px; margin:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { color:var(--green); font-size:28px; font-weight:800; letter-spacing:-.05em; text-decoration:none; }
+    .brand span { color:var(--ink); font-size:12px; display:block; font-weight:500; letter-spacing:.08em; text-transform:uppercase; margin-top:-5px; }
+    .nav { display:flex; gap:24px; color:var(--muted); }
+    .nav a { text-decoration:none; color:inherit; }
+    .nav a:hover { color:var(--green); }
+    .cart-link { border:1px solid var(--line); border-radius:999px; padding:9px 15px; background:white; color:var(--ink); }
+    main { max-width:1240px; margin:auto; padding:30px 24px 70px; }
+    .hero { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; min-height:245px; background:#e8efe7; border-radius:20px; padding:34px 44px; overflow:hidden; }
+    .hero h1 { max-width:650px; margin:0 0 12px; font-size:clamp(32px,5vw,54px); letter-spacing:-.05em; line-height:1.02; }
+    .hero p { color:var(--muted); margin:0 0 22px; max-width:520px; font-size:17px; }
+    .hero-mark { font-size:110px; text-align:center; transform:rotate(-8deg); filter:drop-shadow(0 16px 14px rgba(39,91,69,.15)); }
+    .button { border:0; background:var(--green); color:#fff; padding:12px 18px; border-radius:9px; font-weight:700; transition:transform .15s,background .15s; }
+    .button:hover { background:#1d4836; transform:translateY(-1px); }
+    .button:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .button.secondary { color:var(--green); background:var(--mint); }
+    .shop-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; margin-top:38px; align-items:start; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:17px; }
+    h2 { margin:0; font-size:26px; letter-spacing:-.035em; }
+    .section-head p { margin:3px 0 0; color:var(--muted); }
+    .products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .product { background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden; transition:transform .18s,box-shadow .18s; }
+    .product:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .product-art { min-height:170px; display:grid; place-items:center; font-size:72px; position:relative; }
+    .product-art::after { content:""; position:absolute; inset:auto 20% 17px; height:10px; border-radius:100%; background:rgba(26,44,34,.1); filter:blur(7px); }
+    .art-cream { background:#f2eadb; } .art-sage { background:#e1e9df; } .art-blue { background:#e3eaf0; } .art-lilac { background:#ece5ef; } .art-peach { background:#f1e2d7; } .art-yellow { background:#f1edcf; }
+    .product-info { padding:14px 15px 16px; }
+    .category { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.07em; }
+    .product h3 { margin:4px 0; font-size:16px; }
+    .product p { margin:0 0 12px; color:var(--muted); font-size:13px; min-height:38px; }
+    .product-bottom { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .price { font-size:18px; font-weight:800; }
+    .add { border:1px solid #cbd9ce; background:#fff; color:var(--green); width:36px; height:36px; border-radius:50%; font-size:22px; line-height:1; }
+    .add:hover { background:var(--mint); }
+    .cart { background:#fff; border:1px solid var(--line); border-radius:15px; padding:19px; position:sticky; top:16px; }
+    .cart h2 { font-size:21px; }
+    .cart-empty { color:var(--muted); padding:22px 0; }
+    .cart-items { display:grid; gap:12px; margin:14px 0; }
+    .cart-item { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; font-size:14px; }
+    .cart-item small { display:block; color:var(--muted); }
+    .qty { display:flex; align-items:center; gap:7px; }
+    .qty button { width:25px; height:25px; border:1px solid var(--line); background:white; border-radius:50%; color:var(--green); }
+    .cart-total { border-top:1px solid var(--line); padding-top:12px; display:flex; justify-content:space-between; font-weight:800; font-size:18px; }
+    .cart .button { width:100%; margin-top:14px; }
+    .cart-hint { color:var(--muted); font-size:12px; margin:9px 0 0; }
+    .status-message { display:none; margin-top:12px; padding:11px 12px; border-radius:9px; background:var(--mint); color:var(--green); font-size:13px; }
+    .status-message.show { display:block; }
+    .status-message.error { background:#f8e7e3; color:var(--red); }
+    .demo { margin-top:30px; border-top:1px solid var(--line); padding-top:18px; }
+    .demo summary { cursor:pointer; color:var(--muted); font-size:13px; font-weight:700; }
+    .demo-body { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .demo-controls,.diagnostics { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .demo-controls h3,.diagnostics h3 { margin:0 0 8px; font-size:15px; }
+    .demo-controls p { color:var(--muted); font-size:12px; }
+    select { width:100%; margin:8px 0 10px; border:1px solid var(--line); border-radius:8px; padding:9px; background:#fff; color:var(--ink); }
+    .demo-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .demo-actions .button { font-size:12px; padding:9px 11px; }
+    .small-button { border:1px solid var(--line); color:var(--green); background:#fff; padding:8px 10px; border-radius:8px; font-size:12px; }
+    .circuit-state { font-weight:800; color:var(--green); }
+    .trace { min-height:68px; max-height:180px; overflow:auto; color:var(--muted); font:12px/1.55 ui-monospace,Consolas,monospace; white-space:pre-wrap; }
+    .trace .warn { color:#966018; } .trace .error { color:var(--red); } .trace .ok { color:var(--green); }
+    .fine-print { margin-top:15px; color:var(--muted); font-size:12px; }
+    footer { border-top:1px solid var(--line); padding:20px 24px; text-align:center; color:var(--muted); background:#fff; font-size:13px; }
+    @media(max-width:950px) { .shop-layout { grid-template-columns:1fr; } .cart { position:static; order:-1; } .products { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:620px) { .header-inner { padding:15px 18px; } .nav { display:none; } main { padding:20px 16px 50px; } .hero { grid-template-columns:1fr; padding:26px; } .hero-mark { display:none; } .products { gap:10px; } .product-art { min-height:120px; font-size:54px; } .product-info { padding:11px; } .product p { min-height:54px; } .demo-body { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topline">Бесплатная доставка по Якутску при заказе от 5 000 ₽</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">север<span>магазин для дома</span></a>
+      <nav class="nav"><a href="#catalog">Каталог</a><a href="#cart">Оформление</a><a href="#about">О магазине</a></nav>
+      <button class="cart-link" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">Корзина <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Вещи, которые делают дом уютнее</h1>
+        <p>Продуманные предметы для спокойных утр, длинных вечеров и маленьких ежедневных ритуалов.</p>
+        <a class="button" href="#catalog" style="display:inline-block;text-decoration:none">Смотреть каталог</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">☕</div>
+    </section>
+
+    <div class="shop-layout">
+      <section id="catalog">
+        <div class="section-head"><div><h2>Популярное</h2><p>Небольшая подборка товаров для дома</p></div></div>
+        <div id="products" class="products"></div>
+      </section>
+
+      <aside id="cart" class="cart">
+        <h2>Ваша корзина</h2>
+        <div id="cart-items" class="cart-empty">Пока здесь пусто. Добавьте что-нибудь из каталога.</div>
+        <label for="address" style="display:block;color:var(--muted);font-size:13px;margin:12px 0 5px">Адрес доставки</label>
+        <input id="address" value="Якутск, улица Ленина, 1" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px">
+        <div id="cart-total" class="cart-total" hidden><span>Итого</span><span>0 ₽</span></div>
+        <button id="checkout" class="button" disabled>Оформить заказ</button>
+        <div id="shop-message" class="status-message" role="status"></div>
+      </aside>
+    </div>
+
+    <details class="demo">
+      <summary>Панель демонстрации надёжности</summary>
+      <div class="demo-body">
+        <div class="demo-controls">
+          <h3>Симуляция сервисов</h3>
+          <p>Выберите поведение имитации платежей. Покупательский сценарий остаётся обычным.</p>
+          <select id="payment-mode" aria-label="Режим имитации оплаты">
+            <option value="ok">Оплата работает</option>
+            <option value="flaky">Два временных сбоя, затем успех</option>
+            <option value="timeout">Ответ дольше лимита ожидания</option>
+            <option value="unavailable">Платёжный сервис недоступен</option>
+            <option value="declined">Платёж отклонён</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:8px;margin:2px 0 12px;color:var(--ink);font-size:13px">
+            <input id="fail-delivery" type="checkbox" style="width:auto"> Имитировать сбой расчёта доставки
+          </label>
+          <div class="demo-actions">
+            <button id="breaker-demo" class="button secondary">Показать Circuit Breaker</button>
+            <button id="replay-demo" class="small-button" disabled>Повторить последний заказ</button>
+            <button id="reset-demo" class="small-button">Сбросить демо</button>
+          </div>
+          <p class="fine-print">Breaker открывается после трёх неудачных запросов оплаты и пробует восстановиться через 10 секунд.</p>
+        </div>
+        <div class="diagnostics">
+          <h3>Техническая панель</h3>
+          <div>Состояние оплаты: <span id="circuit-state" class="circuit-state">загрузка</span></div>
+          <div id="trace" class="trace" aria-live="polite">Здесь появятся попытки оплаты и результат операции.</div>
+        </div>
+      </div>
+    </details>
+  </main>
+  <footer id="about"></footer>
+
+  <script>
+    const products = [
+      {id:'mug-ceramic',name:'Керамическая кружка',category:'Кухня',description:'Матовая глазурь и удобная ручка',price:1450,emoji:'☕',art:'art-cream'},
+      {id:'lamp-nord',name:'Настольная лампа Nord',category:'Освещение',description:'Мягкий свет для вечернего чтения',price:6290,emoji:'🛋️',art:'art-sage'},
+      {id:'headphones-soft',name:'Наушники Soft',category:'Электроника',description:'Комфортная посадка на каждый день',price:7990,emoji:'🎧',art:'art-blue'},
+      {id:'vase-stone',name:'Ваза Stone',category:'Декор',description:'Простая форма, приятная фактура',price:3200,emoji:'🏺',art:'art-lilac'},
+      {id:'backpack-city',name:'Рюкзак City',category:'Аксессуары',description:'Лёгкий рюкзак для городских дел',price:5490,emoji:'🎒',art:'art-peach'},
+      {id:'plant-pot',name:'Кашпо Moss',category:'Декор',description:'Керамическое кашпо для зелёных друзей',price:2190,emoji:'🪴',art:'art-yellow'}
+    ];
+    const cart = new Map();
+    let lastCheckout = null;
+    const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+    const productsNode = document.querySelector('#products');
+    const cartNode = document.querySelector('#cart-items');
+    const messageNode = document.querySelector('#shop-message');
+    const traceNode = document.querySelector('#trace');
+    const circuitNode = document.querySelector('#circuit-state');
+    const checkoutButton = document.querySelector('#checkout');
+    const modeNode = document.querySelector('#payment-mode');
+
+    function renderProducts() {
+      productsNode.replaceChildren();
+      for (const product of products) {
+        const card = document.createElement('article');
+        card.className = 'product';
+        card.innerHTML = `<div class="product-art ${product.art}" aria-hidden="true">${product.emoji}</div>
+          <div class="product-info"><div class="category">${product.category}</div><h3>${product.name}</h3><p>${product.description}</p>
+          <div class="product-bottom"><span class="price">${money(product.price)}</span><button class="add" aria-label="Добавить ${product.name}" data-add="${product.id}">+</button></div></div>`;
+        productsNode.append(card);
+      }
+      productsNode.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => {
+        const id = button.dataset.add;
+        cart.set(id, (cart.get(id) || 0) + 1);
+        renderCart();
+        showShopMessage('Товар добавлен в корзину.');
+      }));
+    }
+
+    function renderCart() {
+      const entries = [...cart.entries()];
+      document.querySelector('#cart-count').textContent = entries.reduce((sum, [,qty]) => sum + qty, 0);
+      checkoutButton.disabled = entries.length === 0 || checkoutButton.dataset.busy === 'true';
+      if (!entries.length) {
+        cartNode.className = 'cart-empty';
+        cartNode.textContent = 'Пока здесь пусто. Добавьте что-нибудь из каталога.';
+        document.querySelector('#cart-total').hidden = true;
+        return;
+      }
+      cartNode.className = 'cart-items';
+      cartNode.replaceChildren();
+      let total = 0;
+      for (const [id,quantity] of entries) {
+        const product = products.find(item => item.id === id);
+        total += product.price * quantity;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `<div>${product.name}<small>${money(product.price)} за шт.</small></div>
+          <div class="qty"><button data-change="-1" data-id="${id}" aria-label="Уменьшить количество">−</button><span>${quantity}</span><button data-change="1" data-id="${id}" aria-label="Увеличить количество">+</button></div>`;
+        cartNode.append(row);
+      }
+      cartNode.querySelectorAll('[data-change]').forEach(button => button.addEventListener('click', () => {
+        const id = button.dataset.id;
+        const next = (cart.get(id) || 0) + Number(button.dataset.change);
+        if (next <= 0) cart.delete(id); else cart.set(id, next);
+        renderCart();
+      }));
+      document.querySelector('#cart-total').hidden = false;
+      document.querySelector('#cart-total').lastElementChild.textContent = money(total);
+    }
+
+    function showShopMessage(message, error=false) {
+      messageNode.textContent = message;
+      messageNode.classList.toggle('error', error);
+      messageNode.classList.add('show');
+    }
+
+    function trace(message, kind='') {
+      const line = document.createElement('div');
+      line.className = kind;
+      line.textContent = message;
+      traceNode.prepend(line);
+    }
+
+    async function refreshCircuit() {
+      try {
+        const response = await fetch('/health');
+        const state = (await response.json()).payment_circuit;
+        circuitNode.textContent = state.toUpperCase();
+        circuitNode.style.color = state === 'open' ? 'var(--red)' : state === 'half_open' ? '#966018' : 'var(--green)';
+      } catch (_) { circuitNode.textContent = 'НЕТ СВЯЗИ'; circuitNode.style.color = 'var(--red)'; }
+    }
+
+    function buildPayload() {
+      return {
+        products:[...cart.entries()].map(([product_id,quantity]) => ({product_id,quantity})),
+        address:document.querySelector('#address').value.trim() || 'Адрес не указан'
+      };
+    }
+
+    async function submitOrder({payload=buildPayload(),key=`store-${crypto.randomUUID()}`,mode=modeNode.value,replay=false,deliveryAvailable=!document.querySelector('#fail-delivery').checked}={}) {
+      const url = `/orders?delivery_available=${deliveryAvailable}`;
+      const response = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key,'X-Demo-Payment-Mode':mode},body:JSON.stringify(payload)});
+      const body = await response.json();
+      const attempts = Number(response.headers.get('X-Demo-Payment-Attempts') || 0);
+      const wasReplay = response.headers.get('X-Demo-Idempotent-Replay') === 'true';
+      trace(`HTTP ${response.status} · попыток оплаты: ${attempts} · circuit: ${response.headers.get('X-Demo-Circuit') || 'нет данных'}`, response.ok?'ok':'error');
+      if (wasReplay) trace('Идемпотентность: возвращён сохранённый ответ, повторной оплаты не было.', 'ok');
+      else if (mode === 'flaky' && response.ok) {
+        trace('Попытка 3: ответ успешен, заказ оформлен.', 'ok');
+        trace('Попытка 2: временный сбой, затем повтор.', 'warn');
+        trace('Попытка 1: временный сбой, затем повтор.', 'warn');
+      } else if (mode === 'timeout') {
+        if (!attempts) trace('Circuit breaker отклонил запрос до обращения к оплате.', 'error');
+        for (let n=attempts;n>0;n--) trace(`Попытка ${n}: истёк timeout.`, 'warn');
+      } else if (mode === 'unavailable') {
+        if (!attempts) trace('Circuit breaker отклонил запрос до обращения к оплате.', 'error');
+        for (let n=attempts;n>0;n--) trace(`Попытка ${n}: сервис недоступен.`, 'warn');
+      } else if (mode === 'declined') trace('Постоянный отказ оплаты. Повтора не было.', 'error');
+
+      if (response.ok) {
+        const orderId = body.id;
+        const suffix = replay ? ' Это повторный ответ с тем же ключом.' : '';
+        showShopMessage(`Заказ ${orderId} оформлен. ${body.delivery_estimate}.${suffix}`);
+        if (body.delivery_estimate === 'Срок доставки уточним после оформления') {
+          trace('Graceful degradation: срок доставки не рассчитан, заказ оформлен.', 'warn');
+        }
+        if (!wasReplay) {
+          lastCheckout = {payload:structuredClone(payload),key,orderId};
+          document.querySelector('#replay-demo').disabled = false;
+          cart.clear();
+          renderCart();
+        }
+      } else {
+        const detail = body.detail || 'Не удалось оформить заказ.';
+        const customerMessage = response.status === 402 ? 'Банк отклонил оплату. Проверьте способ оплаты.' : 'Оплата временно недоступна. Попробуйте позже.';
+        showShopMessage(customerMessage, true);
+        trace(`Причина для демонстрации: ${detail}`, 'error');
+      }
+      await refreshCircuit();
+      return {response,body,attempts};
+    }
+
+    checkoutButton.addEventListener('click', async () => {
+      checkoutButton.dataset.busy = 'true';
+      checkoutButton.textContent = 'Оформляем…';
+      traceNode.replaceChildren();
+      try { await submitOrder(); }
+      catch (error) { showShopMessage(`Не удалось связаться с магазином: ${error}`, true); }
+      finally { checkoutButton.dataset.busy = 'false'; checkoutButton.textContent = 'Оформить заказ'; renderCart(); }
+    });
+
+    document.querySelector('#replay-demo').addEventListener('click', async () => {
+      if (!lastCheckout) return;
+      traceNode.replaceChildren();
+      await submitOrder({...lastCheckout,mode:'ok',replay:true});
+    });
+
+    document.querySelector('#breaker-demo').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      traceNode.replaceChildren();
+      const demoPayload = cart.size ? buildPayload() : {products:[{product_id:'demo-item',quantity:1}],address:'Демо-адрес'};
+      try {
+        await fetch('/demo/reset',{method:'POST'});
+        await refreshCircuit();
+        for (let n=1;n<=3;n++) {
+          const result = await submitOrder({payload:demoPayload,key:`breaker-${crypto.randomUUID()}`,mode:'unavailable'});
+          trace(`Сбой ${n} из 3 зарегистрирован breaker.`, 'warn');
+          if (result.response.status !== 503) break;
+        }
+        const blocked = await submitOrder({payload:demoPayload,key:`breaker-check-${crypto.randomUUID()}`,mode:'ok'});
+        trace(`Пробный вызов после порога: HTTP ${blocked.response.status}.`, blocked.response.ok?'ok':'error');
+      } catch (error) { trace(String(error),'error'); }
+      finally { button.disabled = false; await refreshCircuit(); }
+    });
+
+    document.querySelector('#reset-demo').addEventListener('click', async () => {
+      const response = await fetch('/demo/reset',{method:'POST'});
+      const body = await response.json();
+      traceNode.replaceChildren();
+      trace(`Демо сброшено. Circuit: ${body.payment_circuit}.`, 'ok');
+      modeNode.value = 'ok';
+      document.querySelector('#fail-delivery').checked = false;
+      await refreshCircuit();
+    });
+
+    renderProducts();
+    renderCart();
+    refreshCircuit();
+  </script>
+</body>
+</html>

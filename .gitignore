@@ -1,0 +1,6 @@
+./vscode/
+.venv/
+.*cache
+__pycache__/
+*.db
+*.log
